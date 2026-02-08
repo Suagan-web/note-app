@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="so">
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            height: 100vh;
+            background-color: #f0f2f5;
+            font-family: sans-serif;
+        }
+        .notepad-container {
+            background: rgb(58, 5, 5);
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(219, 186, 186, 0.1);
+            width: 350px;
+        }
+        textarea {
+            width: 100%;
+            height: 100px;
+            margin-bottom: 10px;
+            box-sizing: border-box;
+            padding: 10px;
+        }
+        #saveBtn {
+            width: 100%;
+            padding: 10px;
+            background-color: #cca097;
+            color: white;
+            border: none;
+            cursor: pointer;
+            border-radius: 4px;
+        }
+        #notesList {
+            margin-top: 20px;
+            list-style: none;
+            padding: 0;
+            width: 350px;
+        }
+        .note-item {
+            background: #fff9c4;
+            padding: 10px;
+            margin-bottom: 5px;
+            border-left: 5px solid #fbc02d;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="notepad-container">
+        <h2>My Notepad</h2>
+        <textarea id="noteInput" placeholder="Wax halkan ku qor..."></textarea>
+        <button id="saveBtn">Save Note</button>
+    </div>
+
+    <ul id="notesList">
+        </ul>
+
+    <script>
+        // 1. Soo qaado element-yada
+        const noteInput = document.getElementById('noteInput');
+        const saveBtn = document.getElementById('saveBtn');
+        const notesList = document.getElementById('notesList');
+
+        // 2. Ku xir addEventListener
+        saveBtn.addEventListener('click', function() {
+            const noteText = noteInput.value;
+
+            // Hubi inaanu qoraalku bannaanayn
+            if (noteText === "") {
+                alert("Fadlan qoraal qor ka hor intaanad kaydin!");
+                return;
+            }
+
+            // 3. Samee 'li' cusub oo qoraalka lagu dhex rido
+            const newNote = document.createElement('li');
+            newNote.className = 'note-item';
+            newNote.innerText = noteText;
+
+            // 4. Ku dar liiska (ul)
+            notesList.appendChild(newNote);
+
+            // 5. Masax textarea-ka si wax kale loogu qoro
+            noteInput.value = "";
+        });
+    </script>
+
+</body>
+</html>
